@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KisanVaani: Voice Sowing &amp; Watering Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css?v=2" />
+</head>
+<body>
+  <div class="page-shell">
+    <main class="card-container">
+      <!-- HERO BANNER -->
+      <header class="hero-banner">
+        <div class="hero-circle hero-circle-top" aria-hidden="true"></div>
+        <div class="hero-circle hero-circle-bottom" aria-hidden="true"></div>
+        <div class="hero-top-flex">
+          <div class="hero-title-row">
+            <div class="hero-mic-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" x2="12" y1="19" y2="22" />
+              </svg>
+            </div>
+            <div>
+              <h1>KisanVaani: Voice Sowing &amp; Watering Assistant</h1>
+            </div>
+          </div>
+          <div class="developer-badge">Developed by <strong>Arpit Patidar</strong></div>
+        </div>
+        <div class="hero-meta-row">
+          <span class="hero-pill">Basic Phone (IVR) • Local Language Voice • No Internet Required</span>
+          <span class="status-pill" id="backendStatusPill">Connecting backend...</span>
+        </div>
+      </header>
+
+      <div class="card-body">
+        <!-- WHAT IT DOES -->
+        <section class="section-block">
+          <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">☀</span>
+            <h2>WHAT IT DOES</h2>
+          </div>
+          <div class="summary-box">
+            KisanVaani is a toll-free voice assistant for basic phones that tells farmers when to sow or water crops using local weather—no smartphone or internet needed.
+          </div>
+        </section>
+
+        <!-- HOW IT WORKS (3 STEPS) -->
+        <section class="section-block">
+          <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">▤</span>
+            <h2>HOW IT WORKS (3 STEPS)</h2>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card" id="stepCard1">
+              <div class="step-card-header">
+                <span class="step-badge"><span class="step-num">1</span> CALL</span>
+                <span class="step-svg green" aria-hidden="true">📞</span>
+              </div>
+              <p>The farmer dials a toll-free number and asks in their own language, “Should I water today?”</p>
+            </article>
+            <article class="step-card" id="stepCard2">
+              <div class="step-card-header">
+                <span class="step-badge"><span class="step-num">2</span> ANALYZE</span>
+                <span class="step-svg amber" aria-hidden="true">☁</span>
+              </div>
+              <p>Speech recognition translates the query and checks village-level weather forecasts against crop-stage watering and sowing rules.</p>
+            </article>
+            <article class="step-card" id="stepCard3">
+              <div class="step-card-header">
+                <span class="step-badge"><span class="step-num">3</span> ADVISE</span>
+                <span class="step-svg green" aria-hidden="true">🔊</span>
+              </div>
+              <p>The AI speaks back a clear action: “Wait to irrigate; rain is expected tomorrow.”</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- INTERACTIVE IVR & AGRONOMY SIMULATOR -->
+        <section class="section-block">
+          <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">☎</span>
+            <h2>LIVE IVR SIMULATOR &amp; VOICE ASSISTANT</h2>
+          </div>
+
+          <div class="simulator-grid">
+            <!-- LEFT: BASIC FEATURE PHONE -->
+            <div class="phone-column">
+              <div class="feature-phone" aria-label="Basic Phone IVR Simulator">
+                <div class="phone-speaker"></div>
+                <div class="phone-screen">
+                  <div class="phone-statusbar">
+                    <span>📶 Jio 5G</span>
+                    <span id="callStateBadge">IDLE</span>
+                  </div>
+                  <div class="phone-number-display" id="phoneNumberDisplay">1800-180-1551</div>
+                  <div class="phone-subdisplay" id="phoneSubDisplay">Toll-Free KisanVaani IVR</div>
+                  <div class="phone-transcript" id="phoneTranscript">
+                    Press <strong>Call</strong> or pick a farmer query below to simulate a toll-free voice call.
+                  </div>
+                  <div class="phone-softkeys">
+                    <span id="softKeyLeft">1: Confirm</span>
+                    <span id="softKeyRight">2: Change</span>
+                  </div>
+                </div>
+
+                <div class="phone-call-controls">
+                  <button type="button" class="btn-call-green" id="callBtn">📞 Call</button>
+                  <button type="button" class="btn-mic" id="micBtn" title="Speak query using microphone">🎤 Speak</button>
+                  <button type="button" class="btn-call-red" id="hangupBtn">✕ End</button>
+                </div>
+
+                <div class="keypad-grid" aria-label="Phone Keypad">
+                  <button type="button" class="key-btn" data-digit="1">1 <small>CONFIRM</small></button>
+                  <button type="button" class="key-btn" data-digit="2">2 <small>EDIT</small></button>
+                  <button type="button" class="key-btn" data-digit="3">3 <small>REPEAT</small></button>
+                  <button type="button" class="key-btn" data-digit="4">4 <small>GHI</small></button>
+                  <button type="button" class="key-btn" data-digit="5">5 <small>JKL</small></button>
+                  <button type="button" class="key-btn" data-digit="6">6 <small>MNO</small></button>
+                  <button type="button" class="key-btn" data-digit="7">7 <small>PQRS</small></button>
+                  <button type="button" class="key-btn" data-digit="8">8 <small>TUV</small></button>
+                  <button type="button" class="key-btn" data-digit="9">9 <small>WXYZ</small></button>
+                  <button type="button" class="key-btn" data-digit="*">*</button>
+                  <button type="button" class="key-btn" data-digit="0">0 <small>+</small></button>
+                  <button type="button" class="key-btn" data-digit="#">#</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: QUERY INPUT, ANALYSIS & ADVICE -->
+            <div class="workbench-column">
+              <form id="queryForm" class="workbench-card">
+                <div class="form-row-3">
+                  <label class="field-group">
+                    <span>Language / Dialect</span>
+                    <select id="languageSelect">
+                      <option value="hi-IN" selected>Hindi / Hinglish (हिन्दी)</option>
+                      <option value="en-IN">English (India)</option>
+                      <option value="mr-IN">Marathi (मराठी)</option>
+                      <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+                      <option value="te-IN">Telugu (తెలుగు)</option>
+                      <option value="ta-IN">Tamil (தமிழ்)</option>
+                    </select>
+                  </label>
+                  <label class="field-group">
+                    <span>Village Forecast Source</span>
+                    <select id="scenarioSelect">
+                      <option value="auto" selected>Live Village Weather (Real-Time)</option>
+                      <option value="rain_tomorrow">Demo Simulation: Rain Tomorrow (14.5 mm)</option>
+                      <option value="dry_spell">Demo Simulation: Dry &amp; Hot Spell</option>
+                      <option value="heavy_rain">Demo Simulation: Heavy Rain Alert</option>
+                      <option value="optimal_sowing">Demo Simulation: Optimal Sowing Window</option>
+                    </select>
+                  </label>
+                  <label class="field-group">
+                    <span>MP Village / City (All MP Locations)</span>
+                    <input
+                      id="villageInput"
+                      type="text"
+                      list="mpLocationList"
+                      value="Sehore"
+                      placeholder="Type any MP village or city (e.g. Ashta, Bhopal, Ujjain)..."
+                    />
+                    <datalist id="mpLocationList"></datalist>
+                  </label>
+                </div>
+
+                <label class="field-group">
+                  <span>Farmer Voice Query (Speak or type in any language)</span>
+                  <div class="query-input-row">
+                    <input
+                      id="queryInput"
+                      type="text"
+                      value="Kya aaj Sehore mein gehu mein paani dalu?"
+                      placeholder="e.g., Should I water wheat today in Sehore?"
+                      required
+                    />
+                    <button type="submit" class="btn-primary" id="analyzeBtn">Analyze Call</button>
+                  </div>
+                </label>
+
+                <div class="sample-chips">
+                  <span>Quick MP prompts (Live Weather):</span>
+                  <button type="button" class="chip-btn" data-village="Bhopal" data-query="Kya aaj Bhopal mein gehu mein paani dalu?" data-lang="hi-IN" data-scenario="auto">“Bhopal गेहूँ सिंचाई?”</button>
+                  <button type="button" class="chip-btn" data-village="Sehore" data-query="Should I water wheat today in Sehore?" data-lang="en-IN" data-scenario="auto">“Sehore water today?”</button>
+                  <button type="button" class="chip-btn" data-village="Indore" data-query="Indore mein kal soybean ki buvai kar sakte hain?" data-lang="hi-IN" data-scenario="auto">“Indore सोयाबीन बुवाई?”</button>
+                  <button type="button" class="chip-btn" data-village="Bhopal" data-query="Mere gehu peele ho rahe hain, kya khad ya dawai dalu?" data-lang="hi-IN" data-scenario="auto">“गेहूँ पीलापन (दवाई/खाद)?”</button>
+                  <button type="button" class="chip-btn" data-village="Khargone" data-query="Should I irrigate cotton in Khargone today?" data-lang="en-IN" data-scenario="auto">“Khargone cotton check”</button>
+                </div>
+              </form>
+
+              <!-- STEP 2 OUTPUT: ANALYSIS + WEATHER + CONFIRMATION GATE -->
+              <div class="workbench-card" id="analysisPanel">
+                <div class="panel-top-row">
+                  <span class="step-badge"><span class="step-num">2</span> ANALYZE &amp; CONFIRMATION GATE</span>
+                  <span class="meta-tag" id="parserBadge">Waiting for call</span>
+                </div>
+
+                <div id="analysisEmpty" class="empty-state">
+                  Run a voice or text query to inspect extracted crop/village slots, village weather, and the safety confirmation step.
+                </div>
+
+                <div id="analysisContent" class="hidden">
+                  <div class="analysis-metrics-grid">
+                    <div class="mini-stat">
+                      <small>Detected Crop</small>
+                      <strong id="detectedCrop">—</strong>
+                    </div>
+                    <div class="mini-stat">
+                      <small>Crop Stage</small>
+                      <strong id="detectedStage">—</strong>
+                    </div>
+                    <div class="mini-stat">
+                      <small>Village</small>
+                      <strong id="detectedVillage">—</strong>
+                    </div>
+                    <div class="mini-stat">
+                      <small>Tomorrow Rain</small>
+                      <strong id="weatherRain">—</strong>
+                    </div>
+                    <div class="mini-stat">
+                      <small>Temp / Humidity / Wind</small>
+                      <strong id="weatherTemp">—</strong>
+                    </div>
+                    <div class="mini-stat">
+                      <small>Condition &amp; 48h Rain</small>
+                      <strong id="weather48h">—</strong>
+                    </div>
+                  </div>
+
+                  <!-- CONFIRMATION GATE (PREVENTION) -->
+                  <div class="confirm-gate" id="confirmGate">
+                    <div class="confirm-text">
+                      <strong>Safety Confirmation (Press 1 or Confirm):</strong>
+                      <p id="confirmPromptText">—</p>
+                    </div>
+                    <div class="confirm-actions">
+                      <select id="editCropSelect" aria-label="Correct crop"></select>
+                      <select id="editStageSelect" aria-label="Correct stage"></select>
+                      <input id="editVillageInput" type="text" list="mpLocationList" aria-label="Correct MP village or city" placeholder="Any MP village / city" />
+                      <button type="button" class="btn-confirm" id="confirmBtn">✓ Confirm &amp; Hear Advice</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 3 OUTPUT: SPOKEN ADVICE -->
+              <div class="workbench-card hidden" id="advicePanel">
+                <div class="panel-top-row">
+                  <span class="step-badge"><span class="step-num">3</span> ADVISE (AGRONOMIST-GROUNDED)</span>
+                  <button type="button" class="btn-secondary" id="speakAdviceBtn">🔊 Play Voice Response</button>
+                </div>
+
+                <div class="advice-callout" id="adviceCallout">
+                  <h3 id="adviceHeadline">—</h3>
+                  <p class="advice-spoken" id="adviceLocalizedText">—</p>
+                  <p class="advice-english-sub" id="adviceEnglishText"></p>
+                  <div class="advice-meta-lines">
+                    <div id="adviceRuleLine"></div>
+                    <div id="adviceUncertaintyLine"></div>
+                  </div>
+                </div>
+
+                <!-- PILOT LOGGING BAR -->
+                <div class="pilot-log-bar">
+                  <label><input type="checkbox" id="chkDialectAccurate" checked /> Dialect accurate</label>
+                  <label><input type="checkbox" id="chkAgronomistAgreed" checked /> Agronomist agrees</label>
+                  <button type="button" class="btn-secondary" id="logPilotBtn">+ Log to 50-Farmer Pilot</button>
+                  <span class="pilot-save-msg" id="pilotSaveMsg"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HOW TO TEST IT -->
+        <section class="section-block">
+          <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">✓</span>
+            <h2>HOW TO TEST IT</h2>
+          </div>
+          <div class="summary-box">
+            Pilot with 50 farmers for one month, measuring dialect accuracy, agronomist agreement on advice, and water or seed saved.
+          </div>
+
+          <div class="pilot-kpis" id="pilotKpis">
+            <div class="kpi-card">
+              <small>Pilot Cohort</small>
+              <strong id="kpiFarmers">50 Farmers / 30d</strong>
+            </div>
+            <div class="kpi-card">
+              <small>Dialect Accuracy</small>
+              <strong id="kpiDialect">—%</strong>
+            </div>
+            <div class="kpi-card">
+              <small>Agronomist Agreement</small>
+              <strong id="kpiAgronomist">—%</strong>
+            </div>
+            <div class="kpi-card">
+              <small>Water Saved</small>
+              <strong id="kpiWater">— L</strong>
+            </div>
+            <div class="kpi-card">
+              <small>Seed Saved</small>
+              <strong id="kpiSeed">— kg</strong>
+            </div>
+          </div>
+
+          <div class="pilot-table-wrap">
+            <table class="pilot-table">
+              <thead>
+                <tr>
+                  <th>Call ID</th>
+                  <th>Village</th>
+                  <th>Crop</th>
+                  <th>Decision</th>
+                  <th>Dialect</th>
+                  <th>Agronomist</th>
+                  <th>Saved</th>
+                </tr>
+              </thead>
+              <tbody id="pilotTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- RISK & PREVENTION -->
+        <section class="section-block">
+          <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">🛡</span>
+            <h2>जोखिम और बचाव (RISK &amp; PREVENTION)</h2>
+          </div>
+          <div class="risk-grid">
+            <article class="risk-card">
+              <h3>⚠ जोखिम</h3>
+              <p>बोली समझने में गलती या मौसम पूर्वानुमान की चूक से बुवाई या सिंचाई का समय गलत हो सकता है, जिससे फसल की पैदावार को नुकसान पहुँच सकता है।</p>
+            </article>
+            <article class="prevention-card">
+              <h3>✓ बचाव</h3>
+              <p>सलाह देने से पहले पहचानी गई फसल और गाँव का नाम दोहराकर किसान से पुष्टि करें, कृषि वैज्ञानिकों (KVK/ICAR) के नियमों पर आधारित सलाह दें, और मौसम अनुमान की अनिश्चितता साफ-साफ बताएँ।</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>
