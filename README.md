@@ -11,14 +11,7 @@ A toll-free Basic Phone (IVR) + Local-Language Voice assistant prototype built w
 - **50-Farmer Pilot Evaluation Tracker**: SQLite-backed metrics (`dialect accuracy`, `agronomist agreement`, `water & seed saved`).
 - **Basic Phone Telephony Webhooks**: TwiML-compatible `POST /api/ivr/voice` and `POST /api/ivr/gather` endpoints.
 
-## Run Locally
-
-```powershell
-cd C:\Users\patid\Downloads\python\KisanVaani
-.\.venv\Scripts\uvicorn app.main:app --reload --port 8000
-```
-
-Open `http://127.0.0.1:8000` in your browser.
+Open https://kisanvani-6awh.onrender.com/ in your browser.
 
 ## Run Tests
 
