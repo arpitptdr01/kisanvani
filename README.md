@@ -13,9 +13,3 @@ A toll-free Basic Phone (IVR) + Local-Language Voice assistant prototype built w
 
 Open https://kisanvani-6awh.onrender.com/ in your browser.
 
-## Run Tests
-
-```powershell
-cd C:\Users\patid\Downloads\python\KisanVaani
-.\.venv\Scripts\pytest -v
-```
